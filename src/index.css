@@ -1,0 +1,74 @@
+@import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+@import url('https://fonts.cdnfonts.com/css/sf-pro-text');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply h-full w-full font-sf bg-white overflow-hidden;
+  }
+  
+  * {
+    font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  @media (max-width: 768px) {
+    html, body, #root {
+      overflow: auto;
+    }
+  }
+
+  /* Force input placeholder and labels to use SF Pro font stack */
+  input::placeholder {
+    font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  textarea::placeholder {
+    font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  /* Force all interactive and form elements to inherit the SF Pro font stack from parent */
+  input, button, select, textarea {
+    font-family: inherit !important;
+  }
+}
+
+/* Material UI global custom overrides */
+.MuiOutlinedInput-root {
+  border-radius: 12px !important;
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: #FAFAFA !important;
+}
+
+.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: #C0C0C0 !important;
+  transition: border-color 0.2s ease;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #1D372B !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #1D372B !important;
+  border-width: 1.5px !important;
+}
+
+/* MUI Input label style */
+.MuiInputLabel-outlined {
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #707070 !important;
+}
+
+.MuiInputLabel-outlined.Mui-focused {
+  color: #1D372B !important;
+}
+
+/* Customize Placeholder inside MUI inputs */
+.MuiInputBase-input::placeholder {
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  opacity: 0.65 !important;
+  color: #707070 !important;
+}
